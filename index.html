@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agosto Lilás - Conscientização</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f0f5;
+            color: #4a154b;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .heart {
+            position: absolute;
+            top: -50px;
+            color: rgba(229, 170, 229, 0.7);
+            font-size: 20px;
+            animation: fall linear forwards;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(90deg);
+            }
+        }
+        
+        header {
+            background-color: #d8bfd8;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            color: #4a154b;
+            margin-bottom: 10px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .highlight {
+            background-color: #f0e6f0;
+            padding: 15px;
+            border-left: 5px solid #9370db;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #4a154b;
+            color: white;
+            margin-top: 30px;
+        }
+        
+        .footer a {
+            color: #d8bfd8;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .container {
+                margin: 15px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="hearts"></div>
+    
+    <header>
+        <img src="download.png" alt="agosto lilas" width="200" height="95">
+        <p>Mês de conscientização pelo fim da violência contra a mulher</p>
+    </header>
+    
+    <div class="container">
+        <h2>O que é o Agosto Lilás?</h2>
+        <p>O Agosto Lilás é uma campanha nacional que marca o mês de conscientização pelo fim da violência contra a mulher. A iniciativa faz referência à criação da Lei Maria da Penha (Lei n° 11.340/2006), sancionada no dia 7 de agosto de 2006.</p>
+        
+        <div class="highlight">
+            <p>💜 A violência doméstica e familiar contra a mulher é crime! Denuncie através do Ligue 180 (Central de Atendimento à Mulher).</p>
+        </div>
+        
+        <h2>Tipos de Violência Contra a Mulher</h2>
+        <p>A Lei Maria da Penha identifica cinco tipos de violência doméstica e familiar contra a mulher:</p>
+        <ul>
+            <li>Violência física</li>
+            <li>Violência psicológica</li>
+            <li>Violência sexual</li>
+            <li>Violência patrimonial</li>
+            <li>Violência moral</li>
+        </ul>
+        
+        <h2>Como Participar da Campanha</h2>
+        <p>Você pode participar compartilhando informações confiáveis, participando de eventos sobre o tema, apoiando organizações que trabalham com vítimas de violência doméstica e conscientizando pessoas do seu convívio sobre a importância do tema.</p>
+        
+        <div class="highlight">
+            <p>💜 O silêncio é o maior aliado da violência. Fale, denuncie, apoie!</p>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>💜 Juntas somos mais fortes! 💜</p>
+        <p>Para ajuda ou denúncia: <strong>Ligue 180</strong></p>
+        <p>Site informativo sobre a campanha Agosto Lilás</p>
+    </div>
+
+    <script>
+        // Criar corações caindo
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '💜';
+            heart.classList.add('heart');
+            
+            // Posição aleatória
+            heart.style.left = Math.random() * 100 + 'vw';
+            
+            // Duração aleatória da animação
+            heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            
+            // Tamanho aleatório
+            const size = Math.random() * 20 + 10;
+            heart.style.fontSize = size + 'px';
+            
+            document.getElementById('hearts').appendChild(heart);
+            
+            // Remover o coração após a animação terminar
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+        }
+        
+        // Criar vários corações
+        setInterval(createHeart, 300);
+        
+        // Iniciar com alguns corações
+        for(let i = 0; i < 10; i++) {
+            setTimeout(createHeart, i * 100);
+        }
+    </script>
+</body>
+</html>
